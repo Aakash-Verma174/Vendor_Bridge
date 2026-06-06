@@ -1,0 +1,11 @@
+[
+    {
+        "id": "RFQ001",
+        "title": "Office Chairs",
+        "description": "Ergonomic chairs for office",
+        "quantity": 50,
+        "deadline": "2026-06-10",
+        "vendors": "1,2",
+        "status": "Active"
+    }
+]

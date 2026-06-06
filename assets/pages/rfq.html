@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create RFQ</title>
+
+    <link rel="stylesheet" href="../css/rfq.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="brand">VB</div>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="vendors.html">Vendors</a>
+        <a href="rfq.html" class="active">RFQs</a>
+        <a href="quotations.html">Quotations</a>
+        <a href="approvals.html">Approvals</a>
+        <a href="invoice.html">Invoices</a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>Create RFQ</h2>
+
+        <div class="card">
+
+            <input type="text" id="rfqTitle" placeholder="RFQ Title">
+
+            <textarea id="rfqDetails" placeholder="Product / Service Details"></textarea>
+
+            <input type="number" id="quantity" placeholder="Quantity">
+
+            <input type="date" id="deadline">
+
+            <select id="vendorSelect">
+                <option>Select Vendor</option>
+            </select>
+
+            <button onclick="createRFQ()">Create RFQ</button>
+
+        </div>
+
+    </div>
+
+    <script src="../js/rfq.js"></script>
+
+</body>
+
+</html>

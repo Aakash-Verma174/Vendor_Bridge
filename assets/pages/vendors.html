@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Invoices</title>
+
+    <link rel="stylesheet" href="../css/invoice.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="brand">VB</div>
+
+        <a href="../dashboard.html">Dashboard</a>
+        <a href="vendors.html">Vendors</a>
+        <a href="rfq.html">RFQs</a>
+        <a href="quotations.html">Quotations</a>
+        <a href="approvals.html">Approvals</a>
+        <a href="invoice.html" class="active">Invoices</a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>Invoice Generation</h2>
+
+        <!-- INVOICE FORM -->
+        <div class="card">
+
+            <input type="text" id="invoiceNo" placeholder="Invoice Number">
+
+            <input type="text" id="customer" placeholder="Vendor Name">
+
+            <input type="number" id="amount" placeholder="Amount">
+
+            <input type="number" id="gst" placeholder="GST % (default 18)">
+
+            <button onclick="generateInvoice()">Generate Invoice</button>
+
+        </div>
+
+        <!-- INVOICE DISPLAY -->
+        <div id="invoiceBox"></div>
+
+    </div>
+
+    <script src="../js/vendors.js"></script>
+
+</body>
+
+</html>

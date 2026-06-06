@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quotation Comparison</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/comparison.css">
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h2 class="mb-4">Quotation Comparison</h2>
+
+        <select id="rfqCompare" class="form-control mb-3" onchange="loadComparison()"></select>
+
+        <table class="table table-bordered text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Vendor</th>
+                    <th>Price</th>
+                    <th>Delivery</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+
+            <tbody id="compareTable"></tbody>
+        </table>
+
+    </div>
+
+    <script src="../js/comparison.js"></script>
+</body>
+
+</html>

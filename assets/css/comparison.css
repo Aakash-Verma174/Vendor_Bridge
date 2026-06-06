@@ -1,0 +1,36 @@
+body {
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+table thead {
+    background: #1f2937;
+    color: white;
+}
+
+table tbody tr:hover {
+    background: #eef2ff;
+}
+
+.badge {
+    padding: 6px 10px;
+    border-radius: 8px;
+}

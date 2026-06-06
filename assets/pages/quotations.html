@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Vendor Quotations</title>
+
+    <link rel="stylesheet" href="../css/quotations.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="brand">VB</div>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="vendors.html">Vendors</a>
+        <a href="rfq.html">RFQs</a>
+        <a href="quotations.html" class="active">Quotations</a>
+        <a href="approvals.html">Approvals</a>
+        <a href="invoice.html">Invoices</a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>Submit Quotation</h2>
+
+        <!-- FORM -->
+        <div class="card">
+
+            <select id="rfqSelect">
+                <option>Select RFQ</option>
+            </select>
+
+            <input type="number" id="price" placeholder="Enter Price">
+
+            <input type="text" id="delivery" placeholder="Delivery Time (e.g. 3 days)">
+
+            <textarea id="notes" placeholder="Additional Notes"></textarea>
+
+            <button onclick="submitQuotation()">Submit Quotation</button>
+
+        </div>
+
+        <!-- LIST -->
+        <div class="card">
+
+            <h3>My Quotations</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>RFQ</th>
+                        <th>Price</th>
+                        <th>Delivery</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="quotationTable"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="../js/quotations.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>VendorBridge Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #111827, #0b1220);
+            color: white;
+            display: flex;
+        }
+
+        /* SIDEBAR (SELF CONTAINED) */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0b1220, #0f172a);
+            padding: 20px;
+            position: fixed;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: bold;
+            color: #60a5fa;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin: 6px 0;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(59, 130, 246, 0.15);
+            transform: translateX(5px);
+            color: white;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+            width: 100%;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+        }
+
+        .card h3 {
+            font-size: 28px;
+            color: #60a5fa;
+            margin: 0;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="brand">VB</div>
+
+        <a href="./dashboard.html">🏠 Dashboard</a>
+        <a href="./vendors.html">🏢 Vendors</a>
+        <a href="./rfq.html">📄 RFQs</a>
+        <a href="./quotations.html">💬 Quotations</a>
+        <a href="./approvals.html">✅ Approvals</a>
+        <a href="./purchase-order.html">📦 PO</a>
+        <a href="./invoice.html">🧾 Invoices</a>
+        <a href="./analytics.html">📊 Analytics</a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3 id="rfqCount">0</h3>
+                <p>RFQs</p>
+            </div>
+
+            <div class="card">
+                <h3 id="vendorCount">0</h3>
+                <p>Vendors</p>
+            </div>
+
+            <div class="card">
+                <h3 id="poCount">0</h3>
+                <p>Purchase Orders</p>
+            </div>
+
+            <div class="card">
+                <h3 id="invoiceCount">0</h3>
+                <p>Invoices</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

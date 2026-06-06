@@ -111,3 +111,93 @@ button:hover {
     transform: scale(1.05);
     box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
 }
+
+@media (max-width: 1024px) {
+
+    .main {
+        margin-left: 220px;
+        padding: 20px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* SIDEBAR → TOP NAV */
+    .sidebar {
+        position: fixed;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+        z-index: 1000;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 8px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .brand {
+        display: none;
+    }
+
+    /* MAIN */
+    .main {
+        margin-left: 0;
+        margin-top: 70px;
+        padding: 15px;
+    }
+
+    /* FORM CARD */
+    .card {
+        padding: 15px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h2 {
+        font-size: 18px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    button {
+        font-size: 13px;
+    }
+
+    textarea {
+        min-height: 80px;
+    }
+}

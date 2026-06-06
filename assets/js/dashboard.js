@@ -77,3 +77,67 @@ function loadDashboardStats() {
       q.status === "Approved"
     ).length;
 }
+
+function showSection(id){
+
+    let sections = document.querySelectorAll(".section");
+
+    sections.forEach(sec => {
+        sec.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+
+    // Load analytics charts only when needed
+    if(id === "analytics"){
+        setTimeout(() => {
+            loadCharts();
+        }, 100);
+    }
+
+    // Load map when needed (if you already added this)
+    if(id === "map"){
+        setTimeout(() => {
+            initMap();
+        }, 100);
+    }
+}
+
+// AUTO OPEN DASHBOARD ON LOAD
+window.onload = function(){
+
+    showSection("dashboard");
+
+    let name = localStorage.getItem("username");
+    let email = localStorage.getItem("email");
+
+    if(name){
+        document.getElementById("adminName").innerText = name;
+    }
+
+    if(email){
+        document.getElementById("adminEmail").innerText = email;
+    }
+};
+
+
+function addAlert(data){
+
+    let container = document.getElementById("alertList");
+
+    let card = document.createElement("div");
+    card.className = "alert-card";
+
+    card.innerHTML = `
+        <h3> &Contact Diractory</h3>
+        <p><b>User:</b> ${data.name}</p>
+        <p><b>Location:</b> ${data.location}</p>
+        <p><b>Time:</b> ${data.time}</p>
+
+        <span class="status pending">PENDING</span>
+    `;
+
+    container.prepend(card);
+}
+
+

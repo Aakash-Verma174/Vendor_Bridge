@@ -4,94 +4,9 @@
 <head>
     <title>VendorBridge Dashboard</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: "Segoe UI", sans-serif;
-            background: radial-gradient(circle at top, #111827, #0b1220);
-            color: white;
-            display: flex;
-        }
-
-        /* SIDEBAR (SELF CONTAINED) */
-        .sidebar {
-            width: 240px;
-            height: 100vh;
-            background: linear-gradient(180deg, #0b1220, #0f172a);
-            padding: 20px;
-            position: fixed;
-            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.6);
-        }
-
-        .brand {
-            font-size: 26px;
-            font-weight: bold;
-            color: #60a5fa;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .sidebar a {
-            display: block;
-            padding: 12px;
-            margin: 6px 0;
-            color: #cbd5e1;
-            text-decoration: none;
-            border-radius: 10px;
-            transition: 0.3s;
-        }
-
-        .sidebar a:hover {
-            background: rgba(59, 130, 246, 0.15);
-            transform: translateX(5px);
-            color: white;
-        }
-
-        /* MAIN */
-        .main {
-            margin-left: 260px;
-            padding: 30px;
-            width: 100%;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-        }
-
-        /* GRID */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        /* CARD */
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            padding: 25px;
-            border-radius: 16px;
-            text-align: center;
-            transition: 0.3s;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
-        }
-
-        .card h3 {
-            font-size: 28px;
-            color: #60a5fa;
-            margin: 0;
-        }
-
-        .card p {
-            color: #cbd5e1;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 
 <body>
@@ -99,52 +14,225 @@
     <!-- SIDEBAR -->
     <div class="sidebar">
 
-        <div class="brand">VB</div>
+        <div class="brand">VendorBridge</div>
 
-        <a href="./dashboard.html">🏠 Dashboard</a>
-        <a href="./vendors.html">🏢 Vendors</a>
-        <a href="./rfq.html">📄 RFQs</a>
-        <a href="./quotations.html">💬 Quotations</a>
-        <a href="./approvals.html">✅ Approvals</a>
-        <a href="./purchase-order.html">📦 PO</a>
-        <a href="./invoice.html">🧾 Invoices</a>
-        <a href="./analytics.html">📊 Analytics</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="vendors.html">Vendors</a>
+        <a href="rfq.html">RFQs</a>
+        <a href="quotations.html">Quotations</a>
+        <a href="approvals.html">Approvals</a>
+        <a href="invoice.html">Invoices</a>
+        <a href="analytics.html">Analytics</a>
 
     </div>
 
     <!-- MAIN -->
     <div class="main">
 
-        <h2>Dashboard Overview</h2>
+        <h1>Dashboard Overview</h1>
 
         <div class="grid">
 
             <div class="card">
-                <h3 id="rfqCount">0</h3>
+                <h2 id="rfqCount">12</h2>
                 <p>RFQs</p>
             </div>
 
             <div class="card">
-                <h3 id="vendorCount">0</h3>
+                <h2 id="vendorCount">8</h2>
                 <p>Vendors</p>
             </div>
 
             <div class="card">
-                <h3 id="poCount">0</h3>
+                <h2 id="poCount">5</h2>
                 <p>Purchase Orders</p>
             </div>
 
             <div class="card">
-                <h3 id="invoiceCount">0</h3>
+                <h2 id="invoiceCount">3</h2>
                 <p>Invoices</p>
             </div>
 
         </div>
 
+        
+    <div class="map-container">
+            <div class="requests-box">
+
+    <div class="requests-header">
+
+        <h2>&#128100; Contacts Diractory</h2>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search user...">
+
+            <select id="statusFilter">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="resolved">Resolved</option>
+            </select>
+        </div>
+
     </div>
 
-    <script src="../js/dashboard.js"></script>
+    <div class="requests-list">
 
+        <div class="request-card active">
+            <img src="../Profile_pic.jpg">
+            <div class="request-info">
+                <h4>Aditya Kulkarni</h4>
+                <span class="badge active-badge">Active</span>
+            </div>
+        </div>
+
+        <div class="request-card pending">
+            <img src="../Profile_pic.jpg">
+            <div class="request-info">
+                <h4>Simram Maurya</h4>
+                <span class="badge pending-badge">Pending</span>
+            </div>
+        </div>
+
+        <div class="request-card resolved">
+            <img src="../Profile_pic.jpg">
+            <div class="request-info">
+                <h4>Aisha Srivastava</h4>
+                <span class="badge resolved-badge">Resolved</span>
+            </div>
+        </div>
+
+        <div class="request-card active">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Karan Joshi</h4>
+        <span class="badge active-badge">Active</span>
+    </div>
+</div>
+
+<div class="request-card resolved">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Milan Thakkar</h4>
+        <span class="badge resolved-badge">Resolved</span>
+    </div>
+</div>
+
+<div class="request-card pending">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Varun Iyer</h4>
+        <span class="badge pending-badge">Pending</span>
+    </div>
+</div>
+
+<div class="request-card active">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Pankit Vyas</h4>
+        <span class="badge active-badge">Active</span>
+    </div>
+</div>
+
+<div class="request-card resolved">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Tejas Rane</h4>
+        <span class="badge resolved-badge">Resolved</span>
+    </div>
+</div>
+
+<div class="request-card pending">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Gautam Nair</h4>
+        <span class="badge pending-badge">Pending</span>
+    </div>
+</div>
+
+<div class="request-card active">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Tarika Mehta</h4>
+        <span class="badge active-badge">Active</span>
+    </div>
+</div>
+
+<div class="request-card resolved">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Shrusti Nair</h4>
+        <span class="badge resolved-badge">Resolved</span>
+    </div>
+</div>
+
+<div class="request-card pending">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Varun Shetty</h4>
+        <span class="badge pending-badge">Pending</span>
+    </div>
+</div>
+
+<div class="request-card active">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Saurabh Kapoor</h4>
+        <span class="badge active-badge">Active</span>
+    </div>
+</div>
+
+<div class="request-card resolved">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Abhishek Kapoor</h4>
+        <span class="badge resolved-badge">Resolved</span>
+    </div>
+</div>
+
+<div class="request-card pending">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Miloni Iyer</h4>
+        <span class="badge pending-badge">Pending</span>
+    </div>
+</div>
+
+<div class="request-card active">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Dhyan Sharma</h4>
+        <span class="badge active-badge">Active</span>
+    </div>
+</div>
+
+<div class="request-card resolved">
+    <img src="../Profile_pic.jpg">
+    <div class="request-info">
+        <h4>Suresh Pal</h4>
+        <span class="badge resolved-badge">Resolved</span>
+    </div>
+</div>
+
+        <!-- Copy 11 more cards to make total 14 -->
+
+    </div>
+
+</div>
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
 </body>
 
 </html>

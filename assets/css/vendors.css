@@ -134,3 +134,87 @@ tbody tr:hover {
     background: rgba(59, 130, 246, 0.15);
     transform: scale(1.01);
 }
+
+@media (max-width: 1024px) {
+
+    .main {
+        margin-left: 220px;
+        padding: 20px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    input {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* SIDEBAR → TOP BAR */
+    .sidebar {
+        position: fixed;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+        z-index: 1000;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 8px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .brand {
+        display: none;
+    }
+
+    /* MAIN AREA */
+    .main {
+        margin-left: 0;
+        margin-top: 70px;
+        padding: 15px;
+    }
+
+    /* FORM */
+    .card {
+        padding: 15px;
+    }
+
+    input {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+    /* INVOICE BOX */
+    #invoiceBox {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h2 {
+        font-size: 18px;
+    }
+
+    input {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    button {
+        padding: 10px;
+        font-size: 13px;
+    }
+}

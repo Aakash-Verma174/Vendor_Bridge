@@ -46,7 +46,7 @@ function loginUser() {
 
   // ROLE BASED REDIRECT
   if (foundUser.role === "procurement_officer") {
-    window.location.href = "../dashboard.html";
+    window.location.href = "../assets/pages/dashboard.html";
   }
   else if (foundUser.role === "vendor") {
     window.location.href = "../pages/vendors.html";
@@ -55,7 +55,7 @@ function loginUser() {
     window.location.href = "../pages/approvals.html";
   }
   else {
-    window.location.href = "../dashboard.html";
+    window.location.href = "../assets/pages/dashboard.html";
   }
 }
 
